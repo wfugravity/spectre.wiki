@@ -24,6 +24,19 @@ First, download the [Jammy amd64 version of Singularity](https://github.com/syla
 % sudo dpkg -i ./singularity-ce_4.1.4-jammy_amd64.deb
 % sudo apt-get install -f
 ```
+## Installing the SpECTRE environment for Singularity
+Within the `SpECTRE` directory run
+```
+% sudo singularity build spectre.img docker://sxscollaboration/spectre:dev
+```
+This creates the image file `spectre.img`.
+## Running the SpECTRE environment
+To start the container run
+```
+% singularity shell spectre.img
+```
+which will dropped you into a bash shell with the shell prompt `Singularity>`.  _You should only use the container shell environment for compiling and running the code_.
+
 ## Cloning the SpECTRE repository
 I have chosen to work with SpECTRE within the directory ~/Research/WFUGravity/SpECTRE.  For convenience, I will refer to this directory as `SpECTRE`.  Within `SpECTRE`, I cloned the WFU fork of SpECTRE as
 ```
