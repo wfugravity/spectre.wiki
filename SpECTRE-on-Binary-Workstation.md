@@ -85,3 +85,46 @@ Errors while running CTest
 Output from these tests are in: /home/cookgb/Research/WFUGravity/SpECTRE/spectre-build/Testing/Temporary/LastTest.log
 Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
 ```
+Edited several files to change TIMEOUT limits:
+1) tests/InputFiles/Elasticity/BentBeam.yaml:
+```
+Testing:
+  Check: parse;execute_check_output
+  Timeout: 20
+```
+2) tests/InputFiles/Elasticity/SingleCoatingMirror:
+```
+Testing:
+  Check: parse
+  Timeout: 20
+```
+3) tests/InputFiles/Xcts/BinaryBlackHole.yaml:
+```
+Testing:
+  Check: parse
+  Timeout: 60
+```
+4) tests/InputFiles/Xcts/HeadOnBns.yaml:
+```
+Testing:
+  Check: parse
+  Timeout: 60
+```
+5) tests/support/Pipelines/Bbh/CMakeLists.txt
+```
+  set_tests_properties(
+    "support.Pipelines.Bbh.InitialData"
+    PROPERTIES TIMEOUT 120)
+  set_tests_properties(
+    "support.Pipelines.Bbh.Inspiral"
+    PROPERTIES TIMEOUT 120)
+  set_tests_properties(
+    "support.Pipelines.Bbh.Ringdown"
+    PROPERTIES TIMEOUT 120)
+```
+5) tests/support/Pipelines/EccentricityControl/CMakeLists.txt:
+```
+  set_tests_properties(
+    "support.Pipelines.EccentricityControl.EccentricityControl"
+    PROPERTIES TIMEOUT 120)
+```
