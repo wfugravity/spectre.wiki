@@ -90,37 +90,31 @@ Edited several files to change TIMEOUT limits in the source directory files:
 ```
 Testing:
   Check: parse;execute_check_output
-  Timeout: 20
+  Timeout: 10
 ```
 2) tests/InputFiles/Elasticity/SingleCoatingMirror:
 ```
 Testing:
   Check: parse
-  Timeout: 20
+  Timeout: 10
 ```
-3) tests/InputFiles/Xcts/BinaryBlackHole.yaml:
-```
-Testing:
-  Check: parse
-  Timeout: 60
-```
-4) tests/InputFiles/Xcts/HeadOnBns.yaml:
+3) tests/InputFiles/Xcts/HeadOnBns.yaml:
 ```
 Testing:
   Check: parse
-  Timeout: 60
+  Timeout: 40
 ```
-5) tests/support/Pipelines/Bbh/CMakeLists.txt
+4) tests/support/Pipelines/Bbh/CMakeLists.txt
 ```
   set_tests_properties(
     "support.Pipelines.Bbh.InitialData"
-    PROPERTIES TIMEOUT 120)
+    PROPERTIES TIMEOUT 80)
   set_tests_properties(
     "support.Pipelines.Bbh.Inspiral"
-    PROPERTIES TIMEOUT 120)
+    PROPERTIES TIMEOUT 80)
   set_tests_properties(
     "support.Pipelines.Bbh.Ringdown"
-    PROPERTIES TIMEOUT 120)
+    PROPERTIES TIMEOUT 80)
 ```
 5) tests/support/Pipelines/EccentricityControl/CMakeLists.txt:
 ```
