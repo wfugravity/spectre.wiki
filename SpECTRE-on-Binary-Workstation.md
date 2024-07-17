@@ -71,3 +71,17 @@ When compiling the SolveXcts executable, I ran into the error
 
 ### Run all tests
 From the root directory, simply run `ctest`.
+```
+The following tests FAILED:
+	 23 - InputFiles.Elasticity.BentBeam.yaml.parse (Timeout)
+	 24 - InputFiles.Elasticity.BentBeam.yaml.execute_check_output (Timeout)
+	 27 - InputFiles.Elasticity.SingleCoatingMirror.yaml.parse (Timeout)
+	 97 - InputFiles.Xcts.HeadOnBns.yaml.parse (Timeout)
+	103 - support.Pipelines.Bbh.InitialData (Timeout)
+	104 - support.Pipelines.Bbh.Inspiral (Timeout)
+	105 - support.Pipelines.Bbh.Ringdown (Timeout)
+	106 - support.Pipelines.EccentricityControl.EccentricityControl (Timeout)
+Errors while running CTest
+Output from these tests are in: /home/cookgb/Research/WFUGravity/SpECTRE/spectre-build/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+```
