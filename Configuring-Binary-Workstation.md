@@ -44,27 +44,3 @@ git clone git@github.com:wfugravity/spectre.git SpECTRE_SOURCE
 ```
 Following the [SpECTRE installation instructions](https://spectre-code.org/installation.html), I will refer to this directory as `SPECTRE_ROOT`.
 
-Once it is finished cloning, everything should be configured for the cluster already, so just enter the directory, and run
-```
-./configure
-```
-By default, the SpEC code will build with the intel compilers.  If you wish to build using gcc, you can specify that in the configure statement:
-```
-./configure -c gcc
-```
-Next, you will need to edit {SpEC_Home}/MakefileRules/Machines/Ubuntu_Generic_gcc.def so that the OPTIMIZE line reads
-```
-OPTIMIZE += -mno-fma -ffp-contract=off
-```
-
-Then build!
-```
-make parallel
-```
-Feel free to run the tests afterwards, but this shouldn't be mandatory if Spack is all set up correctly (and it does take some time).
-```
-make paralleltests
-```
-
-
-If you want to look into this process a little bit more, feel free to visit the [SXS SpEC Wiki's build instructions](https://github.com/sxs-collaboration/spec/wiki/Building-SpEC).
