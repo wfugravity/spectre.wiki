@@ -36,6 +36,7 @@ To start the container run
 % singularity shell spectre.img
 ```
 which will dropped you into a bash shell with the shell prompt `Singularity>`.  _You should only use the container shell environment for compiling and running the code_.
+The SpECTRE environment contains a consistent environment with everything needed to build SpECTRE.  In particular, it contains the Charm++ message-passing parallel language and runtime system.  Version 7.0.0(patched) is located in `/work/charm_7_0_0` within the SpECTRE environment.
 
 ## Cloning the SpECTRE repository
 I have chosen to work with SpECTRE within the directory ~/Research/WFUGravity/SpECTRE.  For convenience, I will refer to this directory as `SpECTRE`.  Within `SpECTRE`, I cloned the WFU fork of SpECTRE as
@@ -43,4 +44,16 @@ I have chosen to work with SpECTRE within the directory ~/Research/WFUGravity/Sp
 git clone git@github.com:wfugravity/spectre.git SpECTRE_SOURCE
 ```
 Following the [SpECTRE installation instructions](https://spectre-code.org/installation.html), I will refer to this directory as `SPECTRE_ROOT`.
+
+## Building SpECTRE
+The make environment is designed to build SpECTRE in a directory different from the git repository(`SpECTRE_ROOT`). This seems to make it possible to compile different versions (with different make options) in different directories.
+### Default Gnu build
+With the `SpECTRE` directory, create the sub-directory `spectre-build`.  Within this directory, configure the build with CMake:
+```
+% cmake -D CHARM_ROOT=/work/charm_7_0_0 ../SpECTRE_SOURCE
+```
+Once the make system is build, run make:
+```
+% make -j20
+```
 
