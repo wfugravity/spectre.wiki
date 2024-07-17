@@ -65,7 +65,7 @@ Note that this may run out of memory for some executables.  Running again with `
 When compiling the SolveXcts executable, I ran into the error 
 `ccache: error: Serialized result too large (5362088116 > 4294967295)`.  To fix this, I had to disable the debugging symbols for this executable.  To do this:
 1. `cd src/Elliptic/Executables/Xcts/CMakeFiles/SolveXcts.dir`
-2. Edit flags.make and remove the debugging flags from CXX_FLAGS.  `-g` occurred twice and `-DSPECTRE_DEBUG` occurred once.  All were removed.
+2. Edit flags.make and remove the `-g` debugging flags from CXX_FLAGS. (`-g` occurred twice)
 3. `cd src/Elliptic/Executables/Xcts` and run `make clean`.
 4. Return to the root directory of the build and run `make -j20 test-executables`
 
