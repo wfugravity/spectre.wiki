@@ -120,7 +120,7 @@ Testing:
 ```
   set_tests_properties(
     "support.Pipelines.EccentricityControl.EccentricityControl"
-    PROPERTIES TIMEOUT 120)
+    PROPERTIES TIMEOUT 180)
   set_tests_properties(
     "support.Pipelines.EccentricityControl.InitialOrbitalParameters"
     PROPERTIES TIMEOUT 180)
