@@ -3,22 +3,23 @@ This Wiki covers important information on installing and running [SpECTRE](https
 ***
 
 # Getting started with SpECTRE
-The code for SpEC is hosted on [GitHub](https://github.com/sxs-collaboration/spectre).  If you just want to use it and make no changes, then you just need to clone the repository to some location on your computer.  If you want to contribute changes, then you need go to the [SXS collaboration SpECTRE repository](https://github.com/sxs-collaboration/spectre) and click on the `Fork` button in the upper right-hand corner.  This will create a copy of SpECTRE on GitHub.  The WFU Gravity Group has a [forked copy of SpEC](https://github.com/wfugravity/spectre).  Group members should clone copies of this repository.
+The code for SpECTRE is hosted on [GitHub](https://github.com/sxs-collaboration/spectre).  If you just want to use it and make no changes, then you just need to clone the repository to some location on your computer.  If you want to contribute changes, then you need go to the [SXS collaboration SpECTRE repository](https://github.com/sxs-collaboration/spectre) and click on the `Fork` button in the upper right-hand corner.  This will create a copy of SpECTRE on GitHub.  The WFU Gravity Group has a [forked copy of SpEC](https://github.com/wfugravity/spectre).  Group members should clone copies of this repository.
 
-## Create your own copy of SpEC
-In the language of `git`, the original SXS repository for SpEC is referred to as `upstream`, and the primary version of this is `upstream/master`.  The WFU Gravity Group's forked copy is referred to as `origin/master`.  The `origin` part refers to the WFU group's full repository, the `master` suffix refers to the _master branch_ of the repository.
+## Create your own copy of SpECTRE
+In the language of `git`, the original SXS repository for SpECTRE is referred to as `upstream`, and the primary version of this is `upstream/develop`.  The WFU Gravity Group's forked copy is referred to as `origin/develop`.  The `origin` part refers to the WFU group's full repository, the `develop` suffix refers to the _develop branch_ of the repository.
 
-To create your own local repository, you first need to choose a location where you want to work with SpEC on your own computer, within your account on the DEAC cluster, or on some other cluster.  From the location you have chosen, issue the command:
+To create your own local repository, you first need to choose a location where you want to work with SpECTRE on your own computer, within your account on the DEAC cluster, or on some other cluster.  From the location you have chosen, issue the command:
 ```
-git clone git@github.com:wfugravity/spec.git
+git clone git@github.com:wfugravity/spectre.git
 ```
-This will create a directory called `spec`, containing all of SpEC, within the directory from which you issued the command.  If you want to give it some other name, simply use:
+This will create a directory called `spectre`, containing all of SpECTRE, within the directory from which you issued the command.  If you want to give it some other name, simply use:
 ```
-git clone git@github.com:wfugravity/spec.git <name>
+git clone git@github.com:wfugravity/spectre.git <name>
 ```
-This is useful if you need to have multiple versions of SpEC, for example, if you want to have one compiled using the GNU compilers and one using Intel compilers. For convenience, we will refer to the top level of the SpEC directory that you have cloned as `$SPEC_HOME`.
-### SpEC on your own computer
-If you choose to install SpEC on your own computer, you might consider using SPACK to set up the necessary supporting libraries.  For example, there are [detailed instructions for installing SpEC using SPACK on Professor Cook's Workstation (Binary)](https://github.com/wfugravity/spec/wiki/Configuring-Binary-Workstation).  Of course, there are many other ways to get SpEC up and running on any given computer.  Currently, the easiest way to get SpEC running is to install Ubuntu 22.04 and use a version of the Ubuntu_Generic_gcc.def Machine definition file.
+For convenience, we will refer to the top level of the SpECTRE directory that you have cloned as `SPECTRE_ROOT`.
+### SpECTRE on your own computer
+If you choose to install SpECTRE on your own computer, you should follow the [SpECTRE installation instructions](https://spectre-code.org/installation.html).  For example, there are [detailed instructions for installing SpECTRE using a Singularity container on Professor Cook's Workstation (Binary)](https://github.com/wfugravity/spec/wiki/Configuring-Binary-Workstation).
+
 ### SpEC on the WFU DEAC cluster
 On the DEAC cluster, we have set up SpEC to be easily used with either the GNU or Intel compilers.  To use the GNU compilers, issue the following commands to clone, configure, compile, and test SpEC:
 ```
