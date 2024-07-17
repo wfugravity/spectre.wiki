@@ -18,7 +18,7 @@ git clone git@github.com:wfugravity/spectre.git <name>
 ```
 For convenience, we will refer to the top level of the SpECTRE directory that you have cloned as `SPECTRE_ROOT`.
 ### SpECTRE on your own computer
-If you choose to install SpECTRE on your own computer, you should follow the [SpECTRE installation instructions](https://spectre-code.org/installation.html).  For example, there are [detailed instructions for installing SpECTRE using a Singularity container on Professor Cook's Workstation (Binary)](https://github.com/wfugravity/spec/wiki/Configuring-Binary-Workstation).
+If you choose to install SpECTRE on your own computer, you should follow the [SpECTRE installation instructions](https://spectre-code.org/installation.html).  For example, there are [detailed instructions for installing SpECTRE using a Singularity container on Professor Cook's Workstation (Binary)](https://github.com/wfugravity/spectre/wiki/Configuring-Binary-Workstation).
 
 ### SpEC on the WFU DEAC cluster
 On the DEAC cluster, we have set up SpEC to be easily used with either the GNU or Intel compilers.  To use the GNU compilers, issue the following commands to clone, configure, compile, and test SpEC:
