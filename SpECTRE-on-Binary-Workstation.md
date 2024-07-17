@@ -2,7 +2,7 @@
 ### Install Dependencies
 Ensure that the necessary packages that Singularity depends on are installed.
 ```
-% sudo apt-get update && sudo apt-get install -y \
+sudo apt-get update && sudo apt-get install -y \
     	build-essential \
     	libssl-dev \
     	uuid-dev \
@@ -14,26 +14,26 @@ Ensure that the necessary packages that Singularity depends on are installed.
 ### Install Go
 First, download `go1.22.5.linux-amd64.tar.gz` from the [Go Download page](https://go.dev/dl/).
 ```
-% sudo rm -rf /usr/local/go
-% sudo tar -C /usr/local -xzf go1.22.5.linux-amd64.tar.gz
+sudo rm -rf /usr/local/go
+sudo tar -C /usr/local -xzf go1.22.5.linux-amd64.tar.gz
 ```
 Finally, add `/usr/local/bin/go` to the PATH in `~/.zshenv`.
 ### Install Singularity
 First, download the [Jammy amd64 version of Singularity](https://github.com/sylabs/singularity/releases).
 ```
-% sudo dpkg -i ./singularity-ce_4.1.4-jammy_amd64.deb
-% sudo apt-get install -f
+sudo dpkg -i ./singularity-ce_4.1.4-jammy_amd64.deb
+sudo apt-get install -f
 ```
 ## Installing the SpECTRE environment for Singularity
 Within the `SpECTRE` directory run
 ```
-% sudo singularity build spectre.img docker://sxscollaboration/spectre:dev
+sudo singularity build spectre.img docker://sxscollaboration/spectre:dev
 ```
 This creates the image file `spectre.img`.
 ## Running the SpECTRE environment
 To start the container run
 ```
-% singularity shell spectre.img
+singularity shell spectre.img
 ```
 which will dropped you into a bash shell with the shell prompt `Singularity>`.  _You should only use the container shell environment for compiling and running the code_.
 The SpECTRE environment contains a consistent environment with everything needed to build SpECTRE.  In particular, it contains the Charm++ message-passing parallel language and runtime system.  Version 7.0.0(patched) is located in `/work/charm_7_0_0` within the SpECTRE environment.
@@ -50,10 +50,24 @@ The make environment is designed to build SpECTRE in a directory different from 
 ### Default Gnu build
 With the `SpECTRE` directory, create the sub-directory `spectre-build`.  Within this directory, configure the build with CMake:
 ```
-% cmake -D CHARM_ROOT=/work/charm_7_0_0 ../SpECTRE_SOURCE
+cmake -D CHARM_ROOT=/work/charm_7_0_0 ../SpECTRE_SOURCE
 ```
 Once the make system is build, run make:
 ```
-% make -j20
+make -j20
 ```
+When this finishes, compile `test-executables`:
+```
+make -j20 test-executables
+```
+Note that this may run out of memory for some executables.  Running again with `-j20 -> -j4` will fix this.
+### Fixing SolveXcts
+When compiling the SolveXcts executable, I ran into the error 
+`ccache: error: Serialized result too large (5362088116 > 4294967295)`.  To fix this, I had to disable the debugging symbols for this executable.  To do this:
+1. `cd src/Elliptic/Executables/Xcts/CMakeFiles/SolveXcts.dir`
+2. Edit flags.make and remove the debugging flags from CXX_FLAGS.  `-g` occurred twice and `-DSPECTRE_DEBUG` occurred once.  All were removed.
+3. `cd src/Elliptic/Executables/Xcts` and run `make clean`.
+4. Return to the root directory of the build and run `make -j20 test-executables`
 
+### Run all tests
+From the root directory, simply run `ctest`.
