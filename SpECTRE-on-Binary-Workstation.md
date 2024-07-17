@@ -76,6 +76,7 @@ The following tests FAILED:
 	 23 - InputFiles.Elasticity.BentBeam.yaml.parse (Timeout)
 	 24 - InputFiles.Elasticity.BentBeam.yaml.execute_check_output (Timeout)
 	 27 - InputFiles.Elasticity.SingleCoatingMirror.yaml.parse (Timeout)
+         96 - InputFiles.Xcts.BinaryBlackHole.yaml.parse (Timeout)
 	 97 - InputFiles.Xcts.HeadOnBns.yaml.parse (Timeout)
 	103 - support.Pipelines.Bbh.InitialData (Timeout)
 	104 - support.Pipelines.Bbh.Inspiral (Timeout)
@@ -98,13 +99,19 @@ Testing:
   Check: parse
   Timeout: 10
 ```
-3) tests/InputFiles/Xcts/HeadOnBns.yaml:
+3) tests/InputFiles/Xcts/BinaryBlackHole.yaml:
 ```
 Testing:
   Check: parse
   Timeout: 40
 ```
-4) tests/support/Pipelines/Bbh/CMakeLists.txt
+4) tests/InputFiles/Xcts/HeadOnBns.yaml:
+```
+Testing:
+  Check: parse
+  Timeout: 40
+```
+5) tests/support/Pipelines/Bbh/CMakeLists.txt
 ```
   set_tests_properties(
     "support.Pipelines.Bbh.InitialData"
@@ -116,7 +123,7 @@ Testing:
     "support.Pipelines.Bbh.Ringdown"
     PROPERTIES TIMEOUT 80)
 ```
-5) tests/support/Pipelines/EccentricityControl/CMakeLists.txt:
+6) tests/support/Pipelines/EccentricityControl/CMakeLists.txt:
 ```
   set_tests_properties(
     "support.Pipelines.EccentricityControl.EccentricityControl"
