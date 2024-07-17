@@ -121,6 +121,9 @@ Testing:
   set_tests_properties(
     "support.Pipelines.EccentricityControl.EccentricityControl"
     PROPERTIES TIMEOUT 120)
+  set_tests_properties(
+    "support.Pipelines.EccentricityControl.InitialOrbitalParameters"
+    PROPERTIES TIMEOUT 180)
 ```
 remake `test-executables`:
 ```
