@@ -85,7 +85,7 @@ Errors while running CTest
 Output from these tests are in: /home/cookgb/Research/WFUGravity/SpECTRE/spectre-build/Testing/Temporary/LastTest.log
 Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
 ```
-Edited several files to change TIMEOUT limits:
+Edited several files to change TIMEOUT limits in the source directory files:
 1) tests/InputFiles/Elasticity/BentBeam.yaml:
 ```
 Testing:
@@ -127,4 +127,8 @@ Testing:
   set_tests_properties(
     "support.Pipelines.EccentricityControl.EccentricityControl"
     PROPERTIES TIMEOUT 120)
+```
+remake `test-executables`:
+```
+make -j20 test-executables
 ```
