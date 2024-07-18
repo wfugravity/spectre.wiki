@@ -48,9 +48,9 @@ Following the [SpECTRE installation instructions](https://spectre-code.org/insta
 ## Building SpECTRE
 The make environment is designed to build SpECTRE in a directory different from the git repository(`SpECTRE_ROOT`). This seems to make it possible to compile different versions (with different make options) in different directories.
 ### Default Gnu build
-With the `SpECTRE` directory, create the sub-directory `spectre-build`.  Within this directory, configure the build with CMake:
+With the `SpECTRE` directory, create the sub-directory `spectre-gcc`.  Within this directory, configure the build with CMake:
 ```
-cmake -D CHARM_ROOT=/work/charm_7_0_0 ../SpECTRE_SOURCE
+cmake -D CHARM_ROOT=/work/charm_7_0_0 -D SPECTRE_TEST_TIMEOUT_FACTOR=2 ../SpECTRE_SOURCE
 ```
 Once the make system is build, run make:
 ```
