@@ -54,9 +54,10 @@ With the `SpECTRE` directory, create the sub-directory `spectre-gcc`.  Within th
 cmake -D CHARM_ROOT=/work/charm_7_0_0 -D SPECTRE_TEST_TIMEOUT_FACTOR=2 -D DebugSymbols=OFF ../SpECTRE_SOURCE
 ```
 Reasons for options:
-* `DebugSymbols=OFF` : Reduces build directory size from 140G to 40G
-* `DebugSymbols=OFF` : Fixes problem with compiling `SolveXcts`.  With DebugSymbols=ON, we get the error message `ccache: error: Serialized result too large (5362088116 > 4294967295)`.  An alternate fix is to remove the `-g` flags from CXX_FLAGS in `src/Elliptic/Executables/Xcts/CMakeFiles/SolveXcts.dir/flags.make`
 * `SPECTRE_TEST_TIMEOUT_FACTOR=2` : Several tests fail by slightly exceeding the standard time limits.
+* `DebugSymbols=OFF` : Reduces build directory size from 140G to 40G
+* `DebugSymbols=OFF` : Fixes problem with compiling `SolveXcts`.  
+> With DebugSymbols=ON, we get the error message `ccache: error: Serialized result too large (5362088116 > 4294967295)`.  An alternate fix is to remove the `-g` flags from CXX_FLAGS in `src/Elliptic/Executables/Xcts/CMakeFiles/SolveXcts.dir/flags.make`
 
 ### Fixing 3 support.Pipelines.Bbh test timeouts
 As a temporary fix, I need to edit (_in the build directory_) `tests/support/Pipelines/Bbh/CTestTestfile.cmake`.  There are three `TIMEOUT "60"` entries that need to be changed to `TIMEOUT "80"`
