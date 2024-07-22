@@ -51,15 +51,12 @@ The make environment is designed to build SpECTRE in a directory different from 
 ### Default Gnu build
 With the `SpECTRE` directory, create the sub-directory `spectre-gcc`.  Within this directory, configure the build with CMake:
 ```
-cmake -D CHARM_ROOT=/work/charm_7_0_0 -D SPECTRE_TEST_TIMEOUT_FACTOR=2 -D SPECTRE_PYTHON_TEST_TIMEOUT_FACTOR=2 ../SpECTRE_SOURCE
+cmake -D CHARM_ROOT=/work/charm_7_0_0 -D SPECTRE_TEST_TIMEOUT_FACTOR=2 -D DebugSymbols=OFF ../SpECTRE_SOURCE
 ```
-### Fixing SolveXcts
-When compiling the SolveXcts executable, I ran into the error 
-`ccache: error: Serialized result too large (5362088116 > 4294967295)`.  To fix this, I had to disable the debugging symbols for this executable.  To do this:
-1. `cd src/Elliptic/Executables/Xcts/CMakeFiles/SolveXcts.dir`
-2. Edit flags.make and remove the `-g` debugging flags from CXX_FLAGS. (`-g` occurred twice)
-3. `cd src/Elliptic/Executables/Xcts` and run `make clean`.
-4. Return to the root directory of the build and run `make -j20 test-executables`
+Reasons for options:
+* `DebugSymbols=OFF` : Reduces build directory size from 140G to 40G
+* `DebugSymbols=OFF` : Fixes problem with compiling `SolveXcts`.  With DebugSymbols=ON, we get the error message `ccache: error: Serialized result too large (5362088116 > 4294967295)`.  An alternate fix is to remove the `-g` flags from CXX_FLAGS in `src/Elliptic/Executables/Xcts/CMakeFiles/SolveXcts.dir/flags.make`
+* `SPECTRE_TEST_TIMEOUT_FACTOR=2` : Several tests fail by slightly exceeding the standard time limits.
 
 ### Fixing 3 support.Pipelines.Bbh test timeouts
 As a temporary fix, I need to edit (_in the build directory_) `tests/support/Pipelines/Bbh/CTestTestfile.cmake`.  There are three `TIMEOUT "60"` entries that need to be changed to `TIMEOUT "80"`
